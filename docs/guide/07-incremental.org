@@ -5,7 +5,7 @@
 Incremental rebuilding is not an optimisation bolted on to orgo; it is the constraint
 the data model was built around. Parsing is a pure function of one file's bytes, link
 resolution reports the edges it used, and rendering is a pure function of a resolved
-document. Those properties are what make caching sound — and they are also what make the
+document. Those properties are what make caching sound, and they are also what make the
 build parallel.
 
 You do not have to configure any of this. It is described here because knowing what
@@ -43,19 +43,19 @@ is already correct and is left untouched.
 
 ** Template scope
 
-The template component covers the layout a page actually renders through, plus everything
-that layout pulls in — followed through ={% extends %}=, ={% include %}=, ={% import %}=
+The template component covers the layout a page renders through, plus everything
+that layout pulls in, followed through ={% extends %}=, ={% include %}=, ={% import %}=
 and ={% from %}=. Editing =feed.xml= on a 196-page site re-renders one page; editing a
 =post.html= that only blog posts use re-renders the posts. =base.html= is extended by
 almost everything, so editing it still re-renders almost everything — which is correct,
 and is why the win shows up on the *other* edits.
 
-A template whose include is computed at render time — ={% include chooser %}= — cannot be
+A template whose include is computed at render time (={% include chooser %}=) cannot be
 followed, so it is treated as depending on every template. Over-invalidating costs time;
 under-invalidating publishes a stale page.
 
 The cache lives in =<output>/.orgo-cache.json= and is tagged with a format version. A
-version mismatch, a missing file or a corrupt file all fall back to a full rebuild — the
+version mismatch, a missing file or a corrupt file all fall back to a full rebuild; the
 cache is an optimisation, never a correctness dependency. There is a test for each of
 those three fallbacks.
 
@@ -77,7 +77,7 @@ that was *removed* still pulls in the pages that linked to it.
 * Global chrome
 
 The navigation appears on every page, so a change to it must re-render every page. The
-site-structure hash covers exactly the pages that can appear in the nav — which is why
+site-structure hash covers exactly the pages that can appear in the nav, which is why
 the default =nav.mode = "top-level"= matters for more than aesthetics:
 
 - Retitling a *top-level* page changes the nav everywhere, and re-renders the site.
@@ -90,7 +90,7 @@ index by hand instead of with a collection.
 * Generated pages
 
 A listing page has no source file, so it is cached on the thing it actually depends on:
-the entries it lists — their URLs, titles, dates and tags.
+the entries it lists (their URLs, titles, dates and tags).
 
 - Adding a post re-renders the indexes that list it.
 - Editing a post's *body* changes no listing metadata, so no index is touched.
@@ -113,7 +113,7 @@ full build went from 3.98s to 0.82s on 12 cores; the 179-page reference corpus b
 0.07s.
 
 Parallelism is not observable in the result. Emitted bytes are unaffected, and the build
-*report* — the order of =rendered= and =skipped= — is assembled sequentially afterwards,
+*report* (the order of =rendered= and =skipped=) is assembled sequentially afterwards,
 so a build is reproducible run to run. There is a test for that ordering, because a
 non-deterministic report over a deterministic site would be a confusing thing to debug.
 

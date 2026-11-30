@@ -3,13 +3,13 @@
 #+LEDE: minijinja layouts loaded from disk, hashed into the cache, replaceable entirely.
 
 Templates live in the directory named by =[templates] dir=, default =templates/=. They
-are [[https://docs.rs/minijinja][minijinja]] templates — Jinja2 syntax — loaded at build
+are [[https://docs.rs/minijinja][minijinja]] templates (Jinja2 syntax) loaded at build
 time, so editing one and rebuilding is the whole edit cycle.
 
 * base.html replaces the layout
 
-A file called =base.html= becomes the page layout. Without one, a built-in layout is used
-— which is what makes a bare directory of org files build into a real site.
+A file called =base.html= becomes the page layout. Without one, a built-in layout is used,
+which is what makes a bare directory of org files build into a real site.
 
 #+BEGIN_SRC html
 <!DOCTYPE html>
@@ -67,7 +67,7 @@ Full rules in [[file:02-configuration.org][Configuration]].
 
 Templates are registered under their full relative filename: =base.html=,
 =partials/head.html=, =feed.xml=. That is what ={% extends "base.html" %}= names, and it
-is why a template can have any extension — which is how an RSS feed is just a listing
+is why a template can have any extension, which is how an RSS feed is just a listing
 page.
 
 #+BEGIN_SRC html
@@ -79,8 +79,8 @@ Subdirectories work, so ={% include "partials/header.html" %}= does what you exp
 
 ** Partials keep a snippet out of a layout
 
-A block of content that is not really layout — an invitation to reply, a licence line, a
-donation ask — is better as its own file than as a line inside =base.html=:
+A block of content that is not really layout (an invitation to reply, a licence line, a
+donation ask) is better as its own file than as a line inside =base.html=:
 
 #+BEGIN_SRC html
 {% extends "base.html" %}
@@ -127,7 +127,7 @@ exists.
 
 ** site
 
-=site.title=, =site.base_url=, =site.description=, =site.language= — straight from
+=site.title=, =site.base_url=, =site.description=, =site.language=, straight from
 =[site]= in the config.
 
 ** nav
@@ -152,7 +152,7 @@ unstyled.
 
 ** theme
 
-URL of =theme.css=, relative to this page — the [[file:02-configuration.org][built-in theme]] named by
+URL of =theme.css=, relative to this page: the [[file:02-configuration.org][built-in theme]] named by
 =site.theme=. Empty when there is none, which is the default, so guard it and link it
 *before* =stylesheet= or the theme's code colours would override the highlighter's:
 
@@ -187,7 +187,7 @@ Each entry has =title=, =anchor=, =level=, =number= and =children=:
 {% if page.toc | length > 1 %}{{ toc_list(page.toc) }}{% endif %}
 #+END_SRC
 
-=number= is the section number — =1.=, =3.1.= — always computed and printed only if you
+=number= is the section number (=1.=, =3.1.=), always computed and printed only if you
 ask for it. Print it when =[html] section_numbers= is on, or the contents will number what
 the headings do not.
 
@@ -211,7 +211,7 @@ Beyond minijinja's built-ins:
 <link>{{ post.url | absolute }}</link>
 #+END_SRC
 
-Apply it to the *site-root-relative* values — =page.url=, =pages[].url=, =group.url= —
+Apply it to the *site-root-relative* values (=page.url=, =pages[].url=, =group.url=)
 and not to =nav[].url=, =paginator.*_url=, =stylesheet= or =root=, which are relative to
 the page carrying them and already correct there.
 
@@ -221,7 +221,7 @@ than a relative URL that would make a feed invalid.
 
 ** truncate
 
-minijinja ships no truncate, and an excerpt is usually a whole paragraph — so without one
+minijinja ships no truncate, and an excerpt is usually a whole paragraph, so without one
 a listing's only options are the full paragraph or nothing.
 
 * Escaping
@@ -231,7 +231,7 @@ Output is HTML-escaped by default, because titles and text are author content.
 
 Unlike stock minijinja, =/= is *not* escaped. Escaping it is a defence for values
 interpolated into JavaScript, and since =<= is escaped anyway it buys nothing in an HTML
-document — while making every URL read =..&#x2f;index.html=. Templates emit a lot of
+document, while making every URL read =..&#x2f;index.html=. Templates emit a lot of
 URLs.
 
 * Templates are a cache input

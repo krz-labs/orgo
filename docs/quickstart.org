@@ -40,7 +40,7 @@ orgo serve <SOURCE> -o <OUTPUT>
 
 ** SOURCE is the URL root
 
-This is the one thing worth getting right, and it is not "the project directory" — it is
+This is the one thing worth getting right, and it is not "the project directory"; it is
 *the directory whose contents should sit at the top of your site*. A file at
 =SOURCE/blog/post.org= is published at =/blog/post.html=.
 
@@ -53,14 +53,14 @@ orgo serve content -o _site        # → /blog/post.html
 #+END_SRC
 
 Pointing one level too high still builds, which is what makes it worth saying out loud.
-It just builds the wrong site:
+It builds the wrong site:
 
 #+BEGIN_SRC sh
 orgo serve . -o _site              # → /content/blog/post.html
 #+END_SRC
 
-Every URL gains a =/content/= prefix, and every non-org file in the repository —
-=README.md=, build scripts, licence files — is copied into the output as a site asset.
+Every URL gains a =/content/= prefix, and every non-org file in the repository
+(=README.md=, build scripts, licence files) is copied into the output as a site asset.
 If you see either symptom, you picked the directory above the one you meant.
 
 ** Common layouts
@@ -80,7 +80,7 @@ either, so =.git= stays out of a site built from a repository root.
 
 ** Where config and templates go
 
-Both live in the *source* directory — =SOURCE/orgo.toml= and =SOURCE/templates/= — and
+Both live in the *source* directory (=SOURCE/orgo.toml= and =SOURCE/templates/=), and
 neither is published. If you would rather keep the config elsewhere, name it:
 
 #+BEGIN_SRC sh
@@ -185,7 +185,7 @@ whole layout:
 #+END_SRC
 
 =root= is the =../= prefix back to the site root, so the same template works at any
-depth. Any other file in the source directory — =style.css=, images, fonts — is copied to
+depth. Any other file in the source directory (=style.css=, images, fonts) is copied to
 the output untouched.
 
 Editing a template rebuilds every page that uses it, so the browser reloads while you are
@@ -216,11 +216,11 @@ orgo build my-site -o _site --strict
 #+END_SRC
 
 =--strict= turns broken internal links and parse diagnostics into a non-zero exit, which
-is what you want in CI. Deployment is just copying =_site= somewhere; see
+is what you want in CI. Deployment is copying =_site= somewhere; see
 [[file:guide/10-deploying.org][Deploying]].
 
 * Next
 
-- [[file:guide/01-cli.org][Command reference]] — every command and flag.
-- [[file:guide/02-configuration.org][Configuration]] — every setting in =orgo.toml=.
-- [[file:guide/05-org-support.org][Org support]] — exactly which org syntax is handled.
+- [[file:guide/01-cli.org][Command reference]]: every command and flag.
+- [[file:guide/02-configuration.org][Configuration]]: every setting in =orgo.toml=.
+- [[file:guide/05-org-support.org][Org support]]: exactly which org syntax is handled.

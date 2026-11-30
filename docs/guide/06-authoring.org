@@ -1,5 +1,5 @@
 #+TITLE: Authoring
-#+DESCRIPTION: URLs, drafts, excerpts, tables of contents — the metadata that shapes a page.
+#+DESCRIPTION: URLs, drafts, excerpts, tables of contents: the metadata that shapes a page.
 #+LEDE: What to put at the top of a file, and what each keyword buys you.
 
 * URLs
@@ -15,7 +15,7 @@ By default a source path becomes the matching output path: =blog/post.org= →
 #+END_SRC
 
 =blog/2018-11-28-aes-encryption.org= now publishes at =blog/aes-encryption.html=. This is
-how a date-prefixed filename — useful for sorting in a file manager — becomes a clean
+how a date-prefixed filename (useful for sorting in a file manager) becomes a clean
 address.
 
 Slugs are reduced to a single safe path component, so a slug cannot escape the output
@@ -56,7 +56,7 @@ because writing the keyword at all is the signal. Only an explicit =nil=, =false
 #+END_SRC
 
 All three work. =page.date= keeps what you wrote, and =page.date_iso= is the
-=YYYY-MM-DD= inside it — the value listings sort on and templates usually print.
+=YYYY-MM-DD= inside it: the value listings sort on and templates usually print.
 
 A page with no parseable date sorts *last* in a dated listing, in either direction, so a
 draft with no date never leads an archive.
@@ -87,7 +87,7 @@ so it is not counted either.
 ,#+FILETAGS: :rust:web:
 #+END_SRC
 
-Available as =page.tags=, and the input to tag pages — see
+Available as =page.tags=, and the input to tag pages; see
 [[file:03-collections.org][Collections]].
 
 * Table of contents
@@ -140,7 +140,7 @@ Four things are *never* published:
   publishing its history next to the homepage is a real way to leak a project.
 - =orgo.toml=, which is a build input.
 - The templates directory, likewise.
-- The output directory, when it lives inside the source — so =orgo build . -o _site=
+- The output directory, when it lives inside the source, so =orgo build . -o _site=
   does the obvious thing rather than copying its own output back into itself.
 
-Note that excluding dot-entries also means =.well-known/= cannot be published.
+Excluding dot-entries also means =.well-known/= cannot be published.

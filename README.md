@@ -4,24 +4,24 @@ Support orgo through [GitHub Sponsors](https://github.com/sponsors/ccleberg).
 
 Turn a folder of org files into a website.
 
-You write posts the way you already do — an `.org` file per page, in whatever directory
-structure suits you — and orgo builds a complete site from them: pages, navigation, a blog
+You write posts the way you already do (an `.org` file per page, in whatever directory
+structure suits you), and orgo builds a complete site from them: pages, navigation, a blog
 index, tags, an RSS feed, syntax-highlighted code. It is one binary with nothing to
 install alongside it, and **you do not need Emacs to build your site**, only to write in a
 format Emacs made.
 
 Org is the source language here, not something to convert away from first. Tools that
-route org through markdown lose what markdown has no words for — property drawers, a
+route org through markdown lose what markdown has no words for: property drawers, a
 heading's TODO state and tags, `#+` keywords, ID links, captions on images. orgo keeps all
 of it, and its output is checked page by page against what Emacs' own exporter produces
 from the same file.
 
-**Documentation: <https://orgo.krz.sh/>** — that site is written in org and
+**Documentation: <https://orgo.krz.sh/>**. That site is written in org and
 built by orgo, so it doubles as the longest worked example available.
 
 ## Install
 
-You need [Rust](https://rustup.rs) (1.88 or newer). Nothing else — syntax highlighting and
+You need [Rust](https://rustup.rs) (1.88 or newer). Nothing else: syntax highlighting and
 its themes are compiled in.
 
 ```sh
@@ -51,7 +51,7 @@ own — that is the loop you will spend your time in.
 
 `init` writes a starter post, a page layout you can edit, and a config file with every
 setting explained in comments. It never overwrites a file you already have. It also picks
-one of the four built-in themes — `plain`, `blog`, `wiki`, `docs` — so the site is styled
+one of the four built-in themes (`plain`, `blog`, `wiki`, `docs`), so the site is styled
 from the first build; change `theme` in `orgo.toml`, or empty it and write your own CSS.
 
 ## Org-Mode, Anywhere
@@ -62,7 +62,7 @@ orgo build ~/notes -o _site
 
 No config file, no templates, no orgo-specific markup in your files. You get a real site:
 every page, links between them resolved, navigation across the top, code highlighted. That
-is a supported way to use it rather than a demo — configuration changes what you get, it
+is a supported way to use it rather than a demo: configuration changes what you get, it
 is never what makes it work.
 
 Nothing that should stay private is published: dot-directories like `.git`, your templates
@@ -88,12 +88,12 @@ Each of these is a few lines of config, and each has a page in the guide:
 | A table of contents on long posts | [Authoring](https://orgo.krz.sh/guide/06-authoring.html) |
 | Clean URLs that survive a renamed file | [Authoring](https://orgo.krz.sh/guide/06-authoring.html) |
 
-Rebuilds only touch the pages that actually changed, so saving a post on a site with
+Rebuilds only touch the pages that changed, so saving a post on a site with
 hundreds of them stays instant.
 
 ## Speed
 
-Publishing one real site ([cleberg.net](https://cleberg.net)) — 178 org files, ~180 pages — three ways. Median of three runs
+Publishing one real site ([cleberg.net](https://cleberg.net), 178 org files, ~180 pages) three ways. Median of three runs
 each, measured back to back on one machine:
 
 | | Time | |
@@ -104,14 +104,14 @@ each, measured back to back on one machine:
 | orgo, nothing changed since last build | **0.13s** | 377× faster |
 
 That middle row is the interesting one. weblorg alone does not group a blog index by year,
-write a tags page, rewrite image URLs, minify CSS or emit a sitemap — so I
-wrote ~600 lines of Python to do those on top of it. orgo does four of the five natively —
+write a tags page, rewrite image URLs, minify CSS or emit a sitemap, so I
+wrote ~600 lines of Python to do those on top of it. orgo does four of the five natively,
 the sitemap included, since writing this table is what prompted it.
 
 Read the numbers with three things in mind. The weblorg figures include Emacs starting and
 loading its packages, which you pay on every publish and cannot avoid. orgo emits 13 pages
 weblorg does not, one per tag, so it is doing slightly more work. And the two do not
-produce byte-identical output — the differences are deliberate and listed under
+produce byte-identical output: the differences are deliberate and listed under
 [Org support](https://orgo.krz.sh/guide/05-org-support.html).
 
 Apple M2 Pro, 12 cores, macOS 26.6, Emacs 30.2, orgo built with `--release`.
