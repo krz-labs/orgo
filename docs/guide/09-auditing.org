@@ -40,10 +40,10 @@ KEYWORDS
 - =IN= is supported; =OUT= is excluded by design and degrades as described in
   [[file:05-org-support.org][Org support]].
 - The *coverage* line is the number to look at first.
-- =???= marks a name orgo does not recognise at all. That is the blind-spot signal —
-  not "known unsupported", but unknown — and this corpus has none. Block names never
+- =???= marks a name orgo does not recognise at all. That is the blind-spot signal
+  (not "known unsupported", but unknown), and this corpus has none. Block names never
   carry it: an unrecognised one is still a special block, and still renders. Keyword
-  names never carry it either — see below.
+  names never carry it either; see below.
 - =—= marks a keyword with no dedicated handling. It is not a gap: the keyword reaches
   your layout as ={{ page.keywords.<name> }}=, which is the designed behaviour, so the
   marker tells you which of your keywords orgo reads by name and which rely on that
@@ -55,7 +55,7 @@ drawer name and link scheme in the corpus. A =???= in any of them is worth a loo
 * It never prints your writing
 
 Names, counts and =file:line= locations only. That is a deliberate constraint so that an
-audit of private notes — work notes, a journal — is safe to paste into an issue or share
+audit of private notes (work notes, a journal) is safe to paste into an issue or share
 with someone helping you.
 
 * Why it is a separate scanner
@@ -76,11 +76,11 @@ cargo test --test oracle
 
 Snapshotting rather than asserting agreement is deliberate: a checked-in divergence
 report gets reviewed and shows up in code review, where a permanently red test gets
-ignored. Three invariants /are/ asserted outright — heading structure, list nesting and
-source-block text — and all three hold.
+ignored. Three invariants /are/ asserted outright (heading structure, list nesting and
+source-block text), and all three hold.
 
 The suite skips cleanly with no Emacs installed, so a machine without it still gets a
-green run; it simply measures one thing less.
+green run; it measures one thing less.
 
 * Using the audit before a migration
 

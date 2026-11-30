@@ -86,7 +86,7 @@ cargo test --test oracle
 #+END_SRC
 
 It *skips cleanly* when there is no =emacs= on your =PATH=, so a machine without Emacs
-still gets a green test run — it simply measures one thing less.
+still gets a green test run; it measures one thing less.
 
 * Upgrading
 

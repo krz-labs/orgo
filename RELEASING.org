@@ -1,7 +1,5 @@
 * Releasing
 
-Read the content below for the release process.
-
 ** Where the repository lives
 The repository, issues and pull requests are at =https://github.com/krz-labs/orgo=.
 =.github/workflows/ci.yml= runs the tests, clippy and a strict docs build on every pull
@@ -40,8 +38,8 @@ site on Pages.
 
 5. The tag push is the release. It builds binaries for macOS (arm64 and x86_64) and
    Linux (gnu and musl), opens a /draft/ GitHub release with them attached, and runs
-   =cargo publish --locked= — there is nothing to publish by hand, and running
-   =cargo publish= locally now only fails on a version crates.io already has. The build
+   =cargo publish --locked=. There is nothing to publish by hand, and running
+   =cargo publish= locally afterwards only fails on a version crates.io already has. The build
    checks the tag against =Cargo.toml= rather than trusting the two to match.
 
    #+begin_src sh

@@ -4,8 +4,8 @@
 #+OPTIONS: toc:nil
 
 orgo turns a directory of =.org= files into a static website. It treats org as the
-*source language*: the org element tree — headings, drawers, blocks, links with their
-org-specific semantics — /is/ the document model, and that tree is rendered straight to
+*source language*: the org element tree (headings, drawers, blocks, links with their
+org-specific semantics) /is/ the document model, and that tree is rendered straight to
 HTML. There is no markdown-shaped intermediate representation, because the point is to
 preserve what markdown cannot express.
 
@@ -18,9 +18,9 @@ Open [[http://127.0.0.1:3000][127.0.0.1:3000]], edit any =.org= file, and the br
 
 * Start here
 
-- [[file:install.org][Install]] — get the binary built and on your PATH.
-- [[file:quickstart.org][Quick start]] — a working site in two commands, then your own content.
-- [[file:guide/01-cli.org][The guide]] — every command, setting, template variable and org construct.
+- [[file:install.org][Install]]: get the binary built and on your PATH.
+- [[file:quickstart.org][Quick start]]: a working site in two commands, then your own content.
+- [[file:guide/01-cli.org][The guide]]: every command, setting, template variable and org construct.
 
 * What you get with no configuration at all
 
@@ -58,7 +58,7 @@ orgo audit ~/notes
 #+END_SRC
 
 The audit reports which org constructs appear in a corpus, how often, and whether each is
-supported — so you can find out before you trust a tool with your writing. It reports
+supported, so you can find out before you trust a tool with your writing. It reports
 names, counts and =file:line= locations only, never document text, so auditing private
 notes stays safe to paste into an issue.
 
@@ -75,6 +75,6 @@ notes stays safe to paste into an issue.
 
 * Status
 
-This documentation site is itself an orgo site — the sources are in =docs/= and it is
+This documentation site is itself an orgo site: the sources are in =docs/= and it is
 built with the command in [[file:quickstart.org][Quick start]]. If a feature is described here, it is being used
 to render the page describing it.

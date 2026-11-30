@@ -1,5 +1,5 @@
 #+TITLE: Collections
-#+DESCRIPTION: Generated pages — blog indexes, tag pages, pagination and RSS feeds.
+#+DESCRIPTION: Generated pages: blog indexes, tag pages, pagination and RSS feeds.
 #+LEDE: The one kind of output that is not a translation of some input.
 
 A blog index exists because a set of posts exists, not because someone wrote
@@ -45,7 +45,7 @@ The template receives the collection's entries as =pages=, already sorted, plus 
 =sort= is =date= (default), =title= or =path=; =order= is =desc= (default) or =asc=.
 
 Date sorting uses =page.date_iso=, the =YYYY-MM-DD= extracted from =#+DATE:= whatever org
-syntax it was written in — =[2025-09-05 Fri 10:21:00]=, =<2024-05-01 Wed>= or a bare
+syntax it was written in: =[2025-09-05 Fri 10:21:00]=, =<2024-05-01 Wed>= or a bare
 =2024-05-01= all work.
 
 *Pages with no parseable date sort last in either direction*, so an undated draft never
@@ -54,7 +54,7 @@ leads a dated archive.
 ** Grouping a listing by year
 
 An archive usually wants year headings, and that is a *template* decision rather than a
-config one — the entries are already in the right order, they just need breaking up.
+config one: the entries are already in the right order and only need breaking up.
 =page.year= exists for exactly this, because minijinja's =groupby= takes an attribute name
 and cannot slice a date itself:
 
@@ -106,8 +106,8 @@ listing context would be most of a site's memory for nothing.
 
 ** nav = true
 
-The listing page joins the site navigation. This is how a section landing page — =/blog/=,
-=/notes/= — gets into a nav built from top-level pages, and it points at the right thing:
+The listing page joins the site navigation. This is how a section landing page (=/blog/=,
+=/notes/=) gets into a nav built from top-level pages, and it points at the right thing:
 the section, not any one post in it.
 
 * Tag pages

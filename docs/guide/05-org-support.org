@@ -19,7 +19,7 @@ Nesting by star count, with TODO keywords, priority cookies and tags:
 ,:END:
 #+END_SRC
 
-The keyword set is Emacs' default — =TODO= and =DONE= — matched on a word boundary, so a
+The keyword set is Emacs' default (=TODO= and =DONE=), matched on a word boundary, so a
 heading beginning "TODOs are great" is a plain title. Keyword and priority markup uses
 Emacs' own export classes.
 
@@ -29,8 +29,8 @@ of its text.
 ** Text and inline markup
 
 =*bold*=, =/italic/=, =_underline_=, =+strike+=, ~=verbatim=~ and =~code~=. Links in
-every org form — external, =[[*Heading]]=, =[[#custom-id]]=, =[[id:...]]=,
-=[[file:other.org]]= — plus bare URLs in running text.
+every org form (external, =[[*Heading]]=, =[[#custom-id]]=, =[[id:...]]=,
+=[[file:other.org]]=), plus bare URLs in running text.
 
 Timestamps, active and inactive, with times and ranges, render as =<time>= with a
 machine-readable =datetime=.
@@ -49,8 +49,8 @@ Org rewrites some prose on export, and so does orgo:
 | =\alpha=, =\rarr=, =20\deg= | α, →, 20° |
 
 The entity table is org's own, generated from Emacs' =org-entities= rather than
-transcribed, so all 412 names behave as they do in Emacs. A name org does not know —
-=\notanentity= — stays as the literal text you typed, and =\alphabet= is a word rather
+transcribed, so all 412 names behave as they do in Emacs. A name org does not know
+(=\notanentity=) stays as the literal text you typed, and =\alphabet= is a word rather
 than α followed by "bet". =#+OPTIONS: e:nil= turns the whole table off.
 
 Neither reaches inside verbatim, code, a source block or a LaTeX fragment — =--verbose= in
@@ -65,7 +65,7 @@ ellipsis.
 *** Heading levels are relative
 
 A file whose shallowest heading is =**= is a file of top-level sections that happen to be
-indented, not a file of subsections — org exports levels relative to the document, so that
+indented, not a file of subsections: org exports levels relative to the document, so that
 subtree exports the same whether it was cut from a larger file or written on its own.
 
 ** Lists
@@ -82,8 +82,8 @@ multi-paragraph items:
 1. [@4] an item numbered from 4
 #+END_SRC
 
-Checkboxes render as org writes them — =<code>[X]</code>= with the state as a class on the
-item — rather than as a disabled =<input>=, which has no way to say "partly done".
+Checkboxes render as org writes them (=<code>[X]</code>= with the state as a class on the
+item) rather than as a disabled =<input>=, which has no way to say "partly done".
 
 ** Blocks
 
@@ -109,8 +109,8 @@ Recognised, among others: =bash= / =sh=, =c=, =c++=, =css=, =clojure=, =diff=, =
 =ruby=, =rust=, =scala=, =sql=, =tcl=, =xml=, =yaml=.
 
 orgo adds two syntect does not ship: *TOML* and *Org*. Both are what this project's
-own documentation needed on its first page — every config example is TOML, and a tool for
-org users gets written about in org — so they are compiled into the binary and work with
+own documentation needed on its first page (every config example is TOML, and a tool for
+org users gets written about in org), so they are compiled into the binary and work with
 no setup.
 
 Still missing, and worth knowing before you write a page full of them: *INI* and *Emacs
@@ -121,7 +121,7 @@ to parse is reported and skipped rather than failing the build.
 *** The comma escape
 
 A line inside a block that would otherwise look like document structure is written with a
-leading comma — =,* heading=, =,#+KEYWORD:= — and orgo removes exactly one comma on
+leading comma (=,* heading=, =,#+KEYWORD:=), and orgo removes exactly one comma on
 output, as Emacs does. Every org example in this documentation relies on it.
 
 The escape is not optional politeness: an unescaped =*= at column zero *ends the block*,
@@ -135,8 +135,8 @@ honoured: a first column holding only export markers (=/=, =#=, =!=, =^=, =_=, =
 dropped, and rows marked =/=, =!=, =^=, =_= or =$= are instructions to org rather than
 content, so they never reach the page.
 
-Footnotes in all three forms —
-=[fn:1]= references, =[fn:1]= definitions and =[fn:1:inline text]= — rendered as a
+Footnotes in all three forms
+(=[fn:1]= references, =[fn:1]= definitions and =[fn:1:inline text]=), rendered as a
 numbered, back-linked notes section.
 
 ** Images
@@ -175,7 +175,7 @@ your layout.
 
 * Not supported, and what happens instead
 
-The contract is not that these work — it is that they degrade predictably and never crash
+The contract is not that these work; it is that they degrade predictably and never crash
 a build.
 
 | Construct | What happens |
@@ -229,5 +229,5 @@ The rest differs deliberately:
 
 One genuine semantic difference: org treats a single blank line between a =1.= list and a
 following =-= list as *one* list, keeping the first item's bullet type. orgo starts a
-second list. That was kept on measurement — the pattern occurred zero times across a
-179-file reference corpus — rather than on taste.
+second list. That was kept on measurement (the pattern occurred zero times across a
+179-file reference corpus) rather than on taste.

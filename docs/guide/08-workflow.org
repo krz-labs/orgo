@@ -17,7 +17,7 @@ reach it from another device.
 ** It binds loopback deliberately
 
 A development server serves unreviewed drafts off your laptop. Exposing that to whatever
-network you are on — a café, a conference, an office — should be something you ask for,
+network you are on (a café, a conference, an office) should be something you ask for,
 so the default is =127.0.0.1= and =--host= is the way out.
 
 ** The reload script never reaches disk
@@ -29,7 +29,7 @@ served page with the file in your output directory.
 ** How reload works
 
 The page carries the build generation it was rendered from, and asks the server "anything
-newer than N?". The server holds that request open until there is, then answers — so a
+newer than N?". The server holds that request open until there is, then answers, so a
 reload is immediate rather than polled, but the mechanism is ordinary HTTP with no
 WebSocket.
 
@@ -65,7 +65,7 @@ both change the output.
 - Dot-directories. =.git= churns on every command, and rebuilding a site because git
   wrote an index lock would make watching useless in a repository.
 - Editor scratch files: =file.org~=, =#file.org#=, =.#file.org=, =*.swp=, =*.tmp=. Emacs'
-  backup files matter here — they do not start with a dot, so they would otherwise look
+  backup files matter here: they do not start with a dot, so they would otherwise look
   exactly like content.
 
 * Debouncing

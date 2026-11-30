@@ -78,8 +78,8 @@ unstyled HTML. That is deliberate — a site that already ships CSS of its own s
 find a second stylesheet competing with it, and upgrading orgo should never restyle a
 site. An unknown name is an error listing the four.
 
-A theme styles the markup orgo already emits — headings, tags, TODO keywords, checkbox
-lists, footnotes, tables — plus the chrome the built-in layout puts around it. There is
+A theme styles the markup orgo already emits (headings, tags, TODO keywords, checkbox
+lists, footnotes, tables), plus the chrome the built-in layout puts around it. There is
 no theme-specific HTML, so switching or removing one touches no template.
 
 Every colour is a custom property on =:root=, named =--orgo-*=. To adjust rather than
@@ -95,10 +95,10 @@ and redefine the handful you care about:
 
 Code /blocks/ are the one part a built-in theme leaves light in dark mode: =syntax.css=
 is coloured by =highlight.theme=, and that default is a light theme. Two pieces make a
-block follow =prefers-color-scheme= — =highlight.theme_dark= for the tokens, and
+block follow =prefers-color-scheme=: =highlight.theme_dark= for the tokens, and
 =--orgo-code-bg=, =--orgo-code-fg= and =--orgo-code-rule= for the surface under them.
 Set both, or neither and blocks stay light in both schemes. Those three properties
-colour blocks only — inline =~code~= follows the page's own scheme, so it stays legible
+colour blocks only; inline =~code~= follows the page's own scheme, so it stays legible
 whichever highlight theme you use. The documentation site keeps a dark surface in both
 schemes instead; its =style.css= is those three lines and nothing else.
 
@@ -154,7 +154,7 @@ learn about a typo.
 ** Section landing pages in the nav
 
 If your sections live in subdirectories, none of them are top-level pages. Put the
-section's *generated* index in the nav instead, with =nav = true= on its collection —
+section's *generated* index in the nav instead, with =nav = true= on its collection;
 that is the page a nav entry should point at anyway.
 
 A generated page has no source file, so name it in =pages= by its *output* path:
@@ -168,8 +168,8 @@ pages = ["blog/index.html", "garden/index.html", "about.org"]
 That is the only way to interleave the two: a collection that sets =nav = true= without
 being listed is appended after everything you did list, so ="about.org"= alone would put
 =About= first and the sections after it. Listing all of them puts each exactly where you
-said. Either spelling works for an authored page too — its source path or its output
-path — though the source path is the one that survives a =#+SLUG:=.
+said. Either spelling works for an authored page too (its source path or its output
+path), though the source path is the one that survives a =#+SLUG:=.
 
 * [[pages]]
 
@@ -182,7 +182,7 @@ match = "blog"
 template = "post.html"
 #+END_SRC
 
-=match= is a *source* path relative to the source root — a directory, covering every page
+=match= is a *source* path relative to the source root: a directory, covering every page
 beneath it however deep, or one =.org= file. It is matched by path component, so =blog=
 covers =blog/2026/post.org= and does not touch =blogroll.org=.
 
@@ -214,7 +214,7 @@ the template and what does exist — a layout typo should not be a hunt.
 
 ** expose_page_list costs incremental precision
 
-With it on, any page can read every page's metadata — so adding one page can change any
+With it on, any page can read every page's metadata, so adding one page can change any
 page's output, and the whole site must re-render on every add, rename or retitle. That is
 the trade for building an index by hand in a template. Most people want a
 [[file:03-collections.org][collection]] instead, which gets the same result while keeping
@@ -244,14 +244,14 @@ theme_dark = "base16-ocean.dark"
 #+END_SRC
 
 Only the token colours change with the scheme. The surface a block sits on is the page's,
-so give your dark mode a dark =pre= background — a dark theme's colours are chosen for
-one — with =--orgo-code-bg= under a built-in theme, or your own CSS.
+so give your dark mode a dark =pre= background (a dark theme's colours are chosen for
+one), with =--orgo-code-bg= under a built-in theme, or your own CSS.
 
 The two themes are separated rather than stacked because they name different scopes: a
 light theme's =.source.python .keyword= outranks a dark theme's =.keyword=, so appending
 one to the other would leave light colours on some tokens. The cost of the separation is
 that a browser too old to know =prefers-color-scheme= matches neither query and shows
-code unhighlighted. Leaving =theme_dark= empty keeps the unconditional rules of before.
+code unhighlighted. Leaving =theme_dark= empty keeps the rules unconditional.
 
 Highlighting emits *CSS classes*, never inline styles, so themes live in a stylesheet.
 Each build writes =syntax.css= into the output and every page links it.
@@ -294,7 +294,7 @@ assets = ["../theme/static"]
 #+END_SRC
 
 Paths are relative to the source root and may point outside it. Each directory's
-*contents* land at the site root — =theme/static/img/logo.svg= publishes at =/img/logo.svg=,
+*contents* land at the site root: =theme/static/img/logo.svg= publishes at =/img/logo.svg=,
 not =/static/img/logo.svg=.
 
 Two files claiming one URL is a build error naming both, rather than a coin flip decided
@@ -317,7 +317,7 @@ A level-1 org heading renders as =<h2>= by default, because the layout supplies 
 title as the =<h1>=. This matches Emacs, whose =org-html-toplevel-hlevel= is 2 for the
 same reason.
 
-Set it to =0= if your template renders no title of its own — otherwise the document
+Set it to =0= if your template renders no title of its own; otherwise the document
 starts at =<h2>= with nothing above it.
 
 ** section_numbers differs from Emacs on purpose
@@ -345,5 +345,5 @@ Off is spelled =nil=, =false=, =no=, =0= or =off=; anything else is on.
 * Configuration is a cache input
 
 The resolved config is hashed into every page's render key, so editing =orgo.toml=
-re-renders exactly the pages it affects — which for most settings is all of them. You
+re-renders exactly the pages it affects, which for most settings is all of them. You
 never need =--no-cache= after a config change.

@@ -1,5 +1,5 @@
 #+TITLE: Command reference
-#+DESCRIPTION: Every command and flag, and what each is actually for.
+#+DESCRIPTION: Every command and flag, and what each is for.
 #+LEDE: Six commands: build, serve, watch, audit, init, clean.
 
 * The two paths
@@ -13,7 +13,7 @@ orgo <command> <SOURCE> -o <OUTPUT>
 *SOURCE is the URL root*, not "the project". =SOURCE/blog/post.org= is published at
 =/blog/post.html=, so if your writing lives in a =content/= subdirectory you point at
 =content/= and not at the repository around it. Choosing the directory above the one you
-meant still builds — it just prefixes every URL with that directory's name and copies
+meant still builds: it prefixes every URL with that directory's name and copies
 your build scripts in as assets. [[file:../quickstart.org][Quick start]] works through it.
 
 *OUTPUT* may live inside the source; it is recognised and skipped, so a build never
@@ -43,7 +43,7 @@ The summary line reports what happened:
 built 182 page(s) (4 rendered, 178 cached), copied 3 asset(s) from src -> _site (0 unresolved link(s), 0 diagnostic(s))
 #+END_EXAMPLE
 
-=rendered= is the invalidation set — the pages that actually needed rewriting. On a
+=rendered= is the invalidation set: the pages that needed rewriting. On a
 second build with nothing changed it is zero.
 
 ** --strict is for CI
@@ -86,8 +86,8 @@ deploy stays clean. Details in [[file:../guide/08-workflow.org][Watching and ser
 orgo watch <INPUT> -o <OUTPUT> [--no-cache] [--strict] [--drafts] [--config FILE]
 #+END_SRC
 
-Rebuilds on filesystem events with no server — for when something else is already serving
-the output, or you just want the build to keep up as you write.
+Rebuilds on filesystem events with no server, for when something else is already serving
+the output, or you want the build to keep up as you write.
 
 * audit
 
@@ -99,7 +99,7 @@ Reports which org constructs a corpus uses and how they land against what orgo
 supports, plus a census of every keyword, block type, drawer and link scheme seen. Point
 it at your notes before trusting a tool with them. See [[file:../guide/09-auditing.org][Auditing a corpus]].
 
-It prints names, counts and =file:line= locations — never document text — so an audit of
+It prints names, counts and =file:line= locations, never document text, so an audit of
 private notes is safe to share.
 
 * init
