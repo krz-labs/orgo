@@ -736,6 +736,11 @@ impl Renderer<'_> {
                 ));
             }
             Object::LineBreak => out.push_str("<br>\n"),
+            Object::ExportSnippet { backend, value } => {
+                if backend.eq_ignore_ascii_case("html") {
+                    out.push_str(value);
+                }
+            }
             Object::Timestamp(ts) => out.push_str(&timestamp_html(ts)),
         }
     }

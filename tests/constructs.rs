@@ -265,6 +265,21 @@ fn non_html_export_blocks_are_dropped() {
     );
 }
 
+/// `#+HTML:` lines and `@@html:…@@` snippets are raw HTML; other backends drop.
+#[test]
+fn html_keywords_and_snippets_pass_through() {
+    let html = render_fixture("blocks.org");
+    assert!(
+        html.contains("<aside class=\"keyword\">An HTML keyword passes through.</aside>"),
+        "`#+HTML:` passes through verbatim:\n{html}"
+    );
+    assert!(
+        html.contains("An <kbd>inline</kbd> snippet passes through;  does not."),
+        "an html snippet passes through and a latex one drops:\n{html}"
+    );
+    assert!(!html.contains("this one") && !html.contains("non-HTML keyword"), "{html}");
+}
+
 /// A verse block keeps its line breaks, and a block with an unrecognised name becomes a
 /// div holding parsed org — the two ways a `#+BEGIN_` other than SRC/EXAMPLE/QUOTE/CENTER
 /// can carry content.

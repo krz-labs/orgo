@@ -120,7 +120,8 @@ pub enum Element {
     },
     /// `#+BEGIN_VERSE`: line breaks are significant.
     VerseBlock(Vec<String>),
-    /// html passes through; others dropped at render (spec §1 OUT).
+    /// html passes through; others dropped at render (spec §1 OUT). `#+HTML:` lines
+    /// parse to this too.
     ExportBlock {
         backend: String,
         raw: String,
@@ -226,6 +227,11 @@ pub enum Object {
     LineBreak,
     /// Resolved `\alpha`-style entity, only if enabled.
     Entity(String),
+    /// `@@backend:value@@`: html passes through; others dropped at render.
+    ExportSnippet {
+        backend: String,
+        value: String,
+    },
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

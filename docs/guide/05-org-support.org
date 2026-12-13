@@ -90,8 +90,9 @@ item) rather than as a disabled =<input>=, which has no way to say "partly done"
 =SRC= (syntax highlighted), =EXAMPLE=, =QUOTE=, =CENTER=, =VERSE= and =EXPORT=. A source
 block inside a quote block works, because block ends match their own kind.
 
-An =html= export block passes through verbatim; every other backend is dropped, because
-emitting LaTeX into an HTML page is worse than emitting nothing.
+Raw HTML passes through verbatim in all three of org's forms: an =html= export block, a
+=#+HTML:= line, and an inline =@@html:…@@= snippet. Every other backend is dropped,
+because emitting LaTeX into an HTML page is worse than emitting nothing.
 
 *Any other name is a special block*: =#+BEGIN_NOTE= becomes =<div class="note">= holding
 *parsed org*, which is what makes the convention usable without orgo knowing the word
@@ -185,7 +186,7 @@ a build.
 | LaTeX, MathJax | Survives as the literal text you typed. |
 | Macros ={{{name}}}=, radio targets | Literal text. |
 | Drawers other than =PROPERTIES= | Captured and dropped, including =LOGBOOK=. |
-| Non-HTML export blocks | Dropped entirely. |
+| Non-HTML export blocks, keywords and snippets | Dropped entirely. |
 | =#+TODO:= sequences | Not read; the default keyword set is used. |
 | Planning lines, =: = fixed-width | Render as ordinary paragraphs. |
 

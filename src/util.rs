@@ -71,7 +71,10 @@ fn plain_text_into(objs: &[Object], out: &mut String) {
                     plain_text_into(desc, out);
                 }
             }
-            Object::FootnoteRef { .. } | Object::Timestamp(_) | Object::LineBreak => {}
+            Object::FootnoteRef { .. }
+            | Object::Timestamp(_)
+            | Object::LineBreak
+            | Object::ExportSnippet { .. } => {}
         }
     }
 }

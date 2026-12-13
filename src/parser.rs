@@ -420,6 +420,12 @@ fn parse_elements(lines: &[&str], base: usize, diags: &mut Vec<Diagnostic>) -> V
             match keyword_role(&key, &value, base + i + 1, diags) {
                 KeywordRole::DropNext => drop_next = true,
                 KeywordRole::Affiliated => affiliated.push((key, value)),
+                KeywordRole::Standalone if key.eq_ignore_ascii_case("HTML") => {
+                    out.push(Element::ExportBlock {
+                        backend: "html".to_string(),
+                        raw: value,
+                    })
+                }
                 KeywordRole::Standalone => out.push(Element::Keyword { key, value }),
             }
             i += 1;
@@ -1190,7 +1196,8 @@ type ObjectParser = (
 
 /// Inline objects in the order they are tried at each position. The first that parses
 /// wins; text that none of them claims is plain text.
-const OBJECT_PARSERS: [ObjectParser; 6] = [
+const OBJECT_PARSERS: [ObjectParser; 7] = [
+    (|cs, i| cs[i] == '@' && cs.get(i + 1) == Some(&'@'), try_export_snippet),
     (|cs, i| cs[i] == '[' && starts_with_at(cs, i, "[fn:"), try_footnote_ref),
     (|cs, i| cs[i] == '[' && cs.get(i + 1) == Some(&'['), try_link),
     (|cs, i| matches!(cs[i], '<' | '['), try_timestamp),
@@ -1233,6 +1240,27 @@ fn flush(buf: &mut String, out: &mut Vec<Object>) {
 fn starts_with_at(chars: &[char], i: usize, needle: &str) -> bool {
     let n: Vec<char> = needle.chars().collect();
     i + n.len() <= chars.len() && chars[i..i + n.len()] == n[..]
+}
+
+/// `@@backend:value@@`. The backend is alphanumerics and hyphens; the value runs to the
+/// next `@@`.
+fn try_export_snippet(chars: &[char], i: usize) -> Option<(Object, usize)> {
+    let start = i + 2;
+    let colon = (start..chars.len())
+        .take_while(|&k| chars[k] == ':' || chars[k].is_ascii_alphanumeric() || chars[k] == '-')
+        .find(|&k| chars[k] == ':')?;
+    if colon == start {
+        return None;
+    }
+    let end = (colon + 1..chars.len().saturating_sub(1))
+        .find(|&k| chars[k] == '@' && chars[k + 1] == '@')?;
+    Some((
+        Object::ExportSnippet {
+            backend: chars[start..colon].iter().collect(),
+            value: chars[colon + 1..end].iter().collect(),
+        },
+        end + 2,
+    ))
 }
 
 /// A footnote reference: `[fn:LABEL]` (referenced) or `[fn:LABEL:text]` (inline
