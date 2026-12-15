@@ -590,3 +590,40 @@ fn cache_manifest_is_byte_identical_across_builds() {
         );
     }
 }
+
+/// With `expose_page_list`, a template can read any field of any page, not only its
+/// title. Changing another page's keyword must re-render the page that lists it.
+#[test]
+fn page_list_metadata_change_rebuilds_pages_that_can_read_it() {
+    let root = tmpdir("pagelistmeta");
+    let src = root.join("src");
+    std::fs::create_dir_all(src.join("apps")).unwrap();
+    std::fs::create_dir_all(src.join("templates")).unwrap();
+    write(&src, "index.org", "#+TITLE: Home\n\nWelcome.\n");
+    write(
+        &src.join("apps"),
+        "one.org",
+        "#+TITLE: One\n#+TAGLINE: old tagline\n\nBody.\n",
+    );
+    std::fs::write(
+        src.join("templates/base.html"),
+        "<html><body>{% for p in pages %}<p>{{ p.keywords.tagline }}</p>{% endfor %}{{ body | safe }}</body></html>",
+    )
+    .unwrap();
+    write(&src, "orgo.toml", "[templates]\nexpose_page_list = true\n");
+    let out_dir = root.join("out");
+    build_site(&src, &out_dir, &BuildOptions::default()).unwrap();
+
+    write(
+        &src.join("apps"),
+        "one.org",
+        "#+TITLE: One\n#+TAGLINE: new tagline\n\nBody.\n",
+    );
+    build_site(&src, &out_dir, &BuildOptions::default()).unwrap();
+
+    let home = std::fs::read_to_string(out_dir.join("index.html")).unwrap();
+    assert!(
+        home.contains("new tagline"),
+        "home page shows the edited tagline: {home}"
+    );
+}

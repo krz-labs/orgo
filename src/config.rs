@@ -391,7 +391,7 @@ pub struct Templates {
     ///
     /// Off by default because it is not free: if any page can read every page's
     /// metadata, then adding one page can change any page's output, so the whole site
-    /// must re-render on every add, rename or retitle. Turning this on trades that
+    /// must re-render on every add, rename or metadata edit. Turning this on trades that
     /// incremental precision for the ability to write listing pages.
     pub expose_page_list: bool,
 }

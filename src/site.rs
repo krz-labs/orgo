@@ -18,9 +18,8 @@ use rayon::prelude::*;
 use walkdir::WalkDir;
 
 use crate::incremental::{
-    self, combine, config_hash, render_key, resolved_links_hash, site_structure_hash,
-    site_structure_hash_ordered, template_hash, DepGraph, Hash, Manifest, PageRecord,
-    CACHE_FORMAT_VERSION,
+    self, combine, config_hash, render_key, resolved_links_hash, site_structure_hash_ordered,
+    template_hash, DepGraph, Hash, Manifest, PageRecord, CACHE_FORMAT_VERSION,
 };
 use crate::index::{document_targets, SymbolTable, TargetId};
 use crate::model::{ContentHash, Diagnostic, Document};
@@ -1180,11 +1179,10 @@ fn structure_hash(cfg: &Config, preps: &[PagePrep]) -> Hash {
         .map(|p| (p.source.clone(), p.output.clone(), p.title.clone()))
         .collect();
     if cfg.templates.expose_page_list {
-        let entries: Vec<(String, String)> = all_pages
-            .iter()
-            .map(|(_, out, title)| (out.to_string(), title.clone()))
-            .collect();
-        site_structure_hash(&entries)
+        // Every field a template can read from `pages`, in the order it sees them.
+        let contexts: Vec<&PageContext> = preps.iter().map(|p| &p.context).collect();
+        let json = serde_json::to_vec(&contexts).expect("PageContext serializes");
+        ContentHash(*blake3::hash(&json).as_bytes())
     } else {
         // The same selection the nav itself is built from, so the two can never drift.
         // Hashed in order, because the nav's order is itself part of every page.

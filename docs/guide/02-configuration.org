@@ -215,8 +215,8 @@ the template and what does exist — a layout typo should not be a hunt.
 ** expose_page_list costs incremental precision
 
 With it on, any page can read every page's metadata, so adding one page can change any
-page's output, and the whole site must re-render on every add, rename or retitle. That is
-the trade for building an index by hand in a template. Most people want a
+page's output, and the whole site must re-render on every add, rename or metadata edit.
+That is the trade for building an index by hand in a template. Most people want a
 [[file:03-collections.org][collection]] instead, which gets the same result while keeping
 adding a post a one-page rebuild.
 
