@@ -3,7 +3,7 @@ name = "orgo"
 version = "0.25.1"
 edition = "2021"
 description = "Org-mode static site generator that renders the org element tree straight to HTML"
-license = "0BSD"
+license = "GPL-3.0-or-later AND 0BSD"
 readme = "README.md"
 # crates.io caps a keyword at 20 characters, which "static-site-generator" is not.
 keywords = ["org-mode", "static-site", "ssg", "emacs", "blog"]

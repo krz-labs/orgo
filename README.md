@@ -144,4 +144,7 @@ cargo run -- serve docs -o docs/_site   # read the documentation locally
 
 ## Licence
 
-[0BSD](LICENSE). Do what you like with it.
+Copyright (C) 2026 krazy warez. [GPL-3.0-or-later](LICENSE).
+
+The themes in [`themes/`](themes) and the built-in page templates are [0BSD](themes/LICENSE),
+so the sites you build with orgo carry no license terms from it. Releases up to 0.25.1 are 0BSD.
